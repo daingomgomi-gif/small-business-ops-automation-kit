@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run tests
+        run: pytest
+
+      - name: Compile Python files
+        run: python -m compileall .
+
+      - name: Sensitive information scan
+        shell: python
+        run: |
+          import re
+          from pathlib import Path
+
+          patterns = [
+              re.compile(r"sk-[A-Za-z0-9_-]{20,}"),
+              re.compile(r"xox[baprs]-[A-Za-z0-9-]{20,}"),
+              re.compile("AI" + r"za[0-9A-Za-z_-]{20,}"),
+              re.compile(r"ya29\.[0-9A-Za-z_-]+"),
+              re.compile(r"010-\d{3,4}-\d{4}"),
+              re.compile(r"C:\\Users\\[^\\]+", re.IGNORECASE),
+              re.compile("G:" + r"\\", re.IGNORECASE),
+              re.compile(r"(private_key|client_email)\"?\s*:", re.IGNORECASE),
+              re.compile(r"(real_customer|real_channel|production_secret)", re.IGNORECASE),
+          ]
+          hits = []
+          for path in Path(".").rglob("*"):
+              if path.is_dir() or ".git" in path.parts:
+                  continue
+              try:
+                  text = path.read_text(encoding="utf-8")
+              except UnicodeDecodeError:
+                  continue
+              for pattern in patterns:
+                  if pattern.search(text):
+                      hits.append(str(path))
+                      break
+          if hits:
+              raise SystemExit("Sensitive-looking values found:\n" + "\n".join(sorted(hits)))

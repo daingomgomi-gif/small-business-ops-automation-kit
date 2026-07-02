@@ -1,0 +1,12 @@
+{
+  "business_name": "Sample Local Studio",
+  "date": "2026-07-03",
+  "weather": "cloudy",
+  "slots": [
+    {"staff": "Alex", "start": "14:00", "duration_minutes": 90, "service_hint": "consultation"},
+    {"staff": "Mina", "start": "16:30", "duration_minutes": 120, "service_hint": "color care"}
+  ],
+  "offer": "Complimentary care add-on for approved bookings",
+  "publish_mode": "approval_required"
+}
+

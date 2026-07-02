@@ -1,0 +1,24 @@
+.env
+*.env
+*cookie*
+*cookies*
+*token*
+*secret*
+*credential*
+*service-account*
+*.sqlite
+*.db
+*.log
+output/
+tmp/
+temp/
+.venv/
+__pycache__/
+.pytest_cache/
+.pytest_tmp/
+test_tmp/
+pytest-cache-files-*/
+chrome-profile*/
+browser-profile*/
+Session Storage/
+Network/Cookies*

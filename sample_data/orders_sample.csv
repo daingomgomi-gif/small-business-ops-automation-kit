@@ -1,0 +1,6 @@
+order_id,date,location,item,quantity,unit,vendor,needed_by,notes
+ORD-1001,2026-07-01,North Branch,Shampoo,12,ea,Beauty Supply A,2026-07-05,standard reorder
+ORD-1002,2026-07-01,North Branch,Towels,20,ea,Linen Vendor B,2026-07-06,replace worn stock
+ORD-1003,2026-07-02,South Branch,Hair Color 7N,6,box,Beauty Supply A,2026-07-07,weekly color stock
+ORD-1004,2026-07-02,South Branch,Paper Cups,3,case,Office Supply C,2026-07-08,front desk
+
