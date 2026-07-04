@@ -31,6 +31,11 @@ jobs:
           import re
           from pathlib import Path
 
+          reserved_terms = [
+              "real_" + "customer",
+              "real_" + "channel",
+              "production_" + "secret",
+          ]
           patterns = [
               re.compile(r"sk-[A-Za-z0-9_-]{20,}"),
               re.compile(r"xox[baprs]-[A-Za-z0-9-]{20,}"),
@@ -40,7 +45,7 @@ jobs:
               re.compile(r"C:\\Users\\[^\\]+", re.IGNORECASE),
               re.compile("G:" + r"\\", re.IGNORECASE),
               re.compile(r"(private_key|client_email)\"?\s*:", re.IGNORECASE),
-              re.compile(r"(real_customer|real_channel|production_secret)", re.IGNORECASE),
+              re.compile("(" + "|".join(map(re.escape, reserved_terms)) + ")", re.IGNORECASE),
           ]
           hits = []
           for path in Path(".").rglob("*"):
