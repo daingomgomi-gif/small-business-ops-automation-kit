@@ -1,6 +1,10 @@
 # Security Policy
 
-This repository is designed for public, synthetic examples only.
+This repository is designed for public, synthetic examples only. The safest default is local-only execution, dry-run behavior, and human approval before any real-world action.
+
+## Supported Versions
+
+The `main` branch is the only supported branch at this early stage.
 
 ## Do Not Commit
 
@@ -10,6 +14,18 @@ This repository is designed for public, synthetic examples only.
 
 Use `.env.example` for placeholder names only. Keep live `.env` files and production exports outside the repository.
 
+## Reporting A Security Issue
+
+If you find a vulnerability or a sensitive-data exposure, please do not post the secret or private data in a public issue.
+
+Preferred reporting channel:
+
+```text
+security contact: TODO@example.com
+```
+
+If no private contact is available, open a minimal public issue that describes the type of problem without including credentials, logs, customer data, screenshots, or exploit details.
+
 ## Dry-Run First
 
 Every module should be safe to run against fake data. Live integrations must be added behind explicit configuration, dry-run defaults, clear audit logging, and human approval.
@@ -17,7 +33,3 @@ Every module should be safe to run against fake data. Live integrations must be 
 ## Public Sample Data
 
 Only synthetic sample data belongs in `sample_data/`. If a test requires data, create a fake fixture instead of copying operational records.
-
-## Reporting Issues
-
-For a security concern, open a private report through the hosting platform if available. If private reporting is not enabled, open a minimal public issue that describes the class of problem without posting credentials, customer data, logs, or exploitable details.

@@ -1,52 +1,42 @@
 # Small Business Ops Automation Kit
 
-A dry-run-first operations automation reference kit for small businesses, salons, studios, clinics, education centers, and local shops.
+Dry-run-first AI workflow templates for small businesses, salons, studios, clinics, education centers, and local shops.
 
-This repository is not a personal operations backup. It is a sanitized, reusable template repo for non-developer operators who want to standardize repetitive spreadsheet, messaging-approval, and campaign-drafting work without exposing private data. Every default example is local-only, uses synthetic sample data, and stops at human approval before any real-world action.
+**Project Status: Early-stage open-source project**
+
+This repository is a public, sanitized automation reference kit. It is not a personal operations backup and does not include real customer data, booking data, sales data, credentials, private channels, or internal business strategy. The examples are local-only, use synthetic sample data, and keep a human approval step before any message, campaign, or operational action would be published.
 
 ## Problem
 
-Many non-developer operators repeat the same manual workflow every week:
+Many small business operators repeat the same operational tasks every week:
 
-- download or export order rows from a sheet;
-- group requests by vendor, location, or staff owner;
-- draft a customer-facing message for empty slots or local campaigns;
-- ask someone to approve the action before it is sent;
-- keep an audit trail without leaking private data.
+- checking exported spreadsheet rows;
+- grouping order or purchasing requests by vendor;
+- preparing campaign drafts for open appointment slots;
+- asking a manager or owner to approve a message;
+- documenting operational decisions and audit logs;
+- keeping private customer and business data out of public tools.
 
-This kit turns those patterns into small, inspectable Python templates that can be adapted without connecting to production systems first. It intentionally avoids automatic publishing, automatic sending, platform-bypass automation, and live credential use.
+This project provides small, readable Python templates that show how those workflows can be standardized safely before any live integration is added.
 
-## Target Users
+## Key Features
 
-- Small business owners and managers
-- Salon, clinic, studio, education-center, and neighborhood-shop operators
-- Non-developer operators who use spreadsheets and messaging tools
-- Developers helping local businesses standardize repeatable back-office work
+- **CSV-first order routing**: split synthetic CSV or `.xlsx` order rows into per-vendor CSV files and a summary.
+- **Campaign draft generation**: turn synthetic availability data into a reviewable Markdown campaign draft.
+- **Telegram-style approval commands**: demonstrate an approval command handler without requiring a live Telegram bot token.
+- **Dry-run defaults**: scripts run locally and do not send messages, publish posts, bypass platforms, or contact customer systems.
+- **Human approval workflow**: generated output is designed for review before action.
+- **Safety documentation**: security policy, threat model, excluded-file guidance, and sample-data checks.
+- **CI-ready validation**: tests, Python compilation, and basic sensitive-pattern scanning.
 
-## Why Open Source
+## Intended Users
 
-Local operators often need automation, but most examples assume a full engineering team or direct access to live customer systems. This project provides a public, low-risk starting point: fake data, simple scripts, dry-run behavior, approval checkpoints, CI tests, and documentation that explains what must stay out of a public repository.
+- Small business owners who want safer automation starting points
+- Salon, studio, clinic, education-center, and neighborhood-shop operators
+- Non-developer operators who already use spreadsheets and messaging tools
+- Developers and automation builders helping local businesses standardize repeatable work
 
-Codex can help maintain this kit by generating tests, reviewing pull requests against `AGENTS.md`, improving docs, producing additional synthetic fixtures, and checking that new templates remain dry-run-first and privacy-safe.
-
-## Modules
-
-- `telegram-control-bot`: a Telegram-style approval command handler. It is adapter-ready, but has no live Telegram integration by default.
-- `sheet-order-router`: a CSV-first order router that also accepts synthetic `.xlsx` input and writes per-vendor CSV files plus a summary.
-- `campaign-approval-workflow`: turns available time-slot data into a campaign draft with a human approval checklist.
-- `sample_data`: synthetic inputs only. No real customer, booking, sales, vendor, or channel data.
-- `docs`: public packaging notes, safety guidance, example use cases, threat model, and OpenAI Codex for Open Source draft text.
-- `AGENTS.md`: contributor rules for Codex-assisted work.
-
-## Safety Principles
-
-- Dry-run first. Scripts should be safe to execute without contacting live services.
-- Human approval workflow. Generated messages and operational commands stop before publishing or sending.
-- Synthetic data only. Samples are fake and intentionally generic.
-- No live platform connection by default. The examples do not directly connect to Telegram, Google Sheets, booking systems, customer lists, or messaging channels.
-- Audit visible actions. Operator commands are logged to local JSONL output when run.
-
-## Quick Start
+## Installation
 
 ```powershell
 python -m venv .venv
@@ -54,69 +44,88 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-Run examples:
+The default examples do not require live platform accounts or API keys.
+
+## Basic Usage
+
+Route synthetic order rows by vendor:
 
 ```powershell
 python sheet-order-router/order_router.py --input sample_data/orders_sample.csv --output output/orders
+```
+
+Generate a human-reviewable campaign draft:
+
+```powershell
 python campaign-approval-workflow/generate_campaign.py --input sample_data/empty_slots_sample.json --output output/campaign.md
+```
+
+Run a dry-run approval command:
+
+```powershell
 python telegram-control-bot/bot.py --dry-run --command approve --request-id demo-001
 ```
 
-Optional `.xlsx` input is supported:
+Run validation:
 
 ```powershell
-python sheet-order-router/order_router.py --input sample_data/orders_sample.xlsx --output output/orders
-```
-
-## Tests
-
-```powershell
-pip install -r requirements.txt
 pytest
 python -m compileall .
 ```
 
-## Configuration
-
-Use `.env.example` as a placeholder template only. Never commit `.env`, live tokens, service-account JSON, browser cookies, session folders, exported customer data, or real business spreadsheets.
-
-## Repository Structure
+## Project Structure
 
 ```text
-telegram-control-bot/
-sheet-order-router/
-campaign-approval-workflow/
-docs/
-sample_data/
-tests/
-.github/workflows/
-.env.example
-.gitignore
-AGENTS.md
-CHANGELOG.md
-CONTRIBUTING.md
-LICENSE
-pyproject.toml
-README.md
-requirements.txt
-SECURITY.md
+telegram-control-bot/          Dry-run approval command handler
+sheet-order-router/            CSV/.xlsx order routing example
+campaign-approval-workflow/    Campaign draft generation workflow
+sample_data/                   Synthetic sample inputs only
+tests/                         Pytest regression and safety tests
+docs/                          Threat model, examples, scan notes, application drafts
+.github/workflows/             CI workflow
+AGENTS.md                      Contributor guidance for Codex-assisted work
+CONTRIBUTING.md                Contribution guide
+SECURITY.md                    Security and sensitive-data policy
+LICENSE                        MIT License
 ```
 
-## Security Notes
+## Example Workflow
 
-Before adapting this kit to a live store, keep production credentials and private data outside the repository. Any live integration should require:
-
-1. explicit environment variables;
-2. a human approval step;
-3. audit logging;
-4. fake-data tests before production data is connected.
-
-See `SECURITY.md` and `docs/threat_model.md` for the public-data policy and risk model.
+1. A local operator exports order rows from a spreadsheet into CSV.
+2. `sheet-order-router` groups rows by vendor and writes reviewable CSV output.
+3. The operator identifies open appointment or service slots from synthetic or approved input data.
+4. `campaign-approval-workflow` creates a draft campaign message.
+5. A manager reviews the draft and approves, rejects, pauses, or checks status through the approval-command pattern.
+6. Any future live adapter remains opt-in and must keep dry-run, audit logging, and human approval safeguards.
 
 ## Roadmap
 
-- Add optional adapters for live messaging platforms behind explicit dry-run gates.
-- Add more synthetic sample datasets for service businesses, education centers, and local retail.
-- Add richer validation for spreadsheet columns and approval states.
-- Add example GitHub Issues templates for operator workflow requests.
-- Add screenshots generated from synthetic data only.
+- Add more synthetic examples for retail, education centers, clinics, and studios.
+- Add optional adapter interfaces while keeping live integrations disabled by default.
+- Improve validation messages for missing spreadsheet columns and stale approval commands.
+- Add issue and pull request templates for community feedback.
+- Add more maintainer automation for docs checks, sample-data generation, and safety reviews.
+
+## Contributing
+
+Contributions are welcome when they keep the repository generic, reusable, and safe for public use. Please read `CONTRIBUTING.md` before opening an issue or pull request.
+
+Good contributions include:
+
+- new synthetic sample workflows;
+- additional tests;
+- clearer documentation;
+- safer validation checks;
+- small, well-scoped templates for common small-business operations.
+
+Do not contribute real customer data, live credentials, private channel names, exported business records, or screenshots from production systems.
+
+## License
+
+This project is released under the MIT License. See `LICENSE` for details.
+
+## Maintainer
+
+Maintained by `daingomgomi-gif`.
+
+The maintainer created this repository as an early-stage public reference kit for AI-assisted small-business operations automation. The goal is to keep the project publicly available, improve the examples over time, and make it useful for other small business owners and automation builders who want safe, dry-run-first workflow templates.

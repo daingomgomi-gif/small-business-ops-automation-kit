@@ -1,6 +1,16 @@
 # Contributing
 
-Thanks for helping improve this small-business automation reference kit.
+Thanks for helping improve Small Business Ops Automation Kit.
+
+This project is an early-stage public template for safe small-business operations automation. Contributions should stay generic, dry-run-first, and reusable by many local operators.
+
+## Ways To Contribute
+
+- Open an issue describing a workflow template that would help small businesses.
+- Suggest documentation improvements or safer wording.
+- Add synthetic sample data for a new use case.
+- Add tests for routing, campaign drafting, approval handling, or sensitive-data checks.
+- Improve validation errors and dry-run behavior.
 
 ## Development Setup
 
@@ -12,18 +22,29 @@ pytest
 python -m compileall .
 ```
 
-## Contribution Rules
+## Pull Request Guidelines
 
-- Keep examples generic and reusable for many small operators.
-- Default new workflows to dry-run behavior.
-- Keep human approval in the loop before sending messages, publishing posts, or changing live systems.
-- Use only synthetic data in tests, docs, screenshots, and samples.
-- Do not add live tokens, cookies, customer data, booking data, sales data, channel IDs, internal paths, or private strategy notes.
+- Keep changes small and focused.
+- Explain the workflow or safety issue the PR addresses.
+- Add or update tests when behavior changes.
+- Update docs when user-facing behavior changes.
+- Keep live integrations opt-in and disabled by default.
 
-## Pull Request Checklist
+## Sensitive Data Rules
 
-- [ ] Tests pass with `pytest`.
-- [ ] Python files compile with `python -m compileall .`.
-- [ ] New examples use fake data only.
-- [ ] Docs explain any new configuration without showing real credentials.
-- [ ] Any live adapter is opt-in and keeps dry-run as the safest default.
+Do not include:
+
+- real API keys, tokens, passwords, cookies, session files, or service-account files;
+- customer names, phone numbers, booking data, sales data, or order exports;
+- real channel names, store names, staff schedules, private strategy notes, or internal paths;
+- screenshots or logs from production tools.
+
+Use synthetic examples only.
+
+## PR Checklist
+
+- [ ] `pytest` passes.
+- [ ] `python -m compileall .` passes.
+- [ ] New examples use synthetic data only.
+- [ ] No credentials, customer data, private channel names, or internal paths were added.
+- [ ] Any live adapter remains opt-in and dry-run-first.
